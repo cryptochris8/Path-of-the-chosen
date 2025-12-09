@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\Users\\chris\\The-Walk\\assets\")",
+      "Bash(dir \"C:\\Users\\chris\\The-Walk\\docs\")",
+      "Bash(dir:*)",
+      "Bash(unzip:*)",
+      "Bash(cat:*)",
+      "Bash(powershell -Command \"Expand-Archive -Path ''bible_mmo_package (1).zip'' -DestinationPath ''./bible_mmo_package'' -Force\")",
+      "Bash(powershell -Command \"Expand-Archive -Path ''bible_mmo_mapgen.zip'' -DestinationPath ''./bible_mmo_mapgen'' -Force\")",
+      "mcp__hytopia-mcp__listDocumentation",
+      "mcp__hytopia-mcp__getDocumentation",
+      "Bash(mkdir:*)",
+      "Bash(npx tsc:*)",
+      "mcp__hytopia-mcp__search",
+      "Bash(wc:*)",
+      "Bash(node:*)",
+      "Bash(npx hytopia dev)",
+      "Bash(npx hytopia start)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(powershell -Command \"Stop-Process -Id 22168 -Force\")",
+      "Bash(powershell -Command \"(Get-Content src/data/npcs.ts) -replace ''y: 15'', ''y: 5'' | Set-Content src/data/npcs.ts\")",
+      "Bash(powershell -Command \"Select-String -Path src/data/npcs.ts -Pattern ''spawnPosition''\")",
+      "Bash(powershell -Command:*)",
+      "Bash(timeout /t 5 /nobreak)",
+      "mcp__hytopia-mcp__listProjects",
+      "mcp__hytopia-mcp__searchProject",
+      "mcp__hytopia-mcp__readProjectFile",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "hytopia-mcp"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "portalStyle": {
+    "frameBlock": "hytopia:stone_bricks",
+    "portalBlock": "hytopia:portal_blue",
+    "signBlock": "hytopia:oak_sign"
+  },
+  "spawnOffset": {
+    "x": 0,
+    "y": 1,
+    "z": -2
+  },
+  "portalDimensions": {
+    "width": 3,
+    "height": 4
+  },
+  "crowdBufferRadius": 6
+}

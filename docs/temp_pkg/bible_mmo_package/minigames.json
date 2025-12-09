@@ -1,0 +1,121 @@
+{
+  "minigames": [
+    {
+      "id": "noahs_ark_roundup",
+      "name": "Noah's Ark Animal Roundup",
+      "description": "Gather pairs of animals and bring them to the Ark before the rain comes.",
+      "timeLimitSeconds": 300,
+      "regionId": "NoahsArkArena",
+      "playerSettings": {
+        "carryAnimals": true,
+        "maxCarriedAnimals": 2,
+        "movementSpeedMultiplier": 1.0
+      },
+      "arkPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "animalSpawns": [
+        {
+          "type": "sheep",
+          "count": 2,
+          "spawnArea": {
+            "x": 20,
+            "y": 0,
+            "z": 10,
+            "radius": 6
+          }
+        },
+        {
+          "type": "goat",
+          "count": 2,
+          "spawnArea": {
+            "x": -18,
+            "y": 0,
+            "z": -12,
+            "radius": 6
+          }
+        },
+        {
+          "type": "bird",
+          "count": 2,
+          "spawnArea": {
+            "x": 12,
+            "y": 6,
+            "z": -20,
+            "radius": 4
+          }
+        },
+        {
+          "type": "cow",
+          "count": 2,
+          "spawnArea": {
+            "x": -10,
+            "y": 0,
+            "z": 18,
+            "radius": 5
+          }
+        }
+      ],
+      "animalBehaviors": {
+        "sheep": {
+          "speed": 0.8,
+          "fleePlayer": false
+        },
+        "goat": {
+          "speed": 1.0,
+          "fleePlayer": true
+        },
+        "bird": {
+          "speed": 1.2,
+          "fly": true
+        },
+        "cow": {
+          "speed": 0.6,
+          "fleePlayer": false
+        }
+      },
+      "winCondition": {
+        "type": "collect_pairs",
+        "pairsRequired": 4
+      },
+      "rewards": {
+        "xpBase": 100,
+        "xpPerSecondRemaining": 2,
+        "items": [
+          {
+            "itemId": "bread",
+            "amount": 2
+          }
+        ],
+        "achievementId": "noahs_helper"
+      }
+    },
+    {
+      "id": "cana_serving",
+      "name": "Cana Wedding Serving",
+      "description": "Serve bread and drink to the guests as quickly and kindly as you can.",
+      "timeLimitSeconds": 120,
+      "regionId": "CanaFeastHall",
+      "guestCount": 20,
+      "servingSettings": {
+        "maxTraysCarried": 2,
+        "needsBreadAndDrink": true
+      },
+      "winCondition": {
+        "type": "serve_guests",
+        "guestsToServe": 20
+      },
+      "rewards": {
+        "xpBase": 60,
+        "items": [
+          {
+            "itemId": "bread",
+            "amount": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1239 @@
+<!--
+  The Walk - Journeys With Jesus
+  A Christ-centered MMO experience based on biblical narratives
+  NOTE: NO <html>, <body>, or <head> tags! This content is injected into the game client
+-->
+
+<style>
+  /* ===== GLOBAL RESET ===== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+  }
+
+  body {
+    color: #fff;
+    overflow: hidden;
+    /* NOTE: Do NOT set pointer-events: none on body - it blocks all clicks! */
+  }
+
+  /* ===== UTILITY CLASSES ===== */
+  .hidden {
+    display: none !important;
+  }
+
+  /* ===== HUD (Top bars - no pointer events needed) ===== */
+  .hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .hud-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bar span {
+    font-size: 18px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,.8);
+  }
+
+  .bar-bg {
+    width: 150px;
+    height: 16px;
+    background: rgba(0,0,0,.6);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,.2);
+  }
+
+  .bar-fill {
+    height: 100%;
+    transition: width .3s;
+  }
+
+  .bar-fill.health {
+    background: linear-gradient(#f66, #c33);
+    width: 100%;
+  }
+
+  .bar-fill.hunger {
+    background: linear-gradient(#fc6, #c93);
+    width: 100%;
+  }
+
+  .level {
+    color: #ffd700;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,.8);
+  }
+
+  .hud-right {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .coins {
+    background: rgba(0,0,0,.6);
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: #ffd700;
+    font-weight: bold;
+    border: 2px solid rgba(255,215,0,.3);
+  }
+
+  .hints {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    color: rgba(255,255,255,.6);
+    font-size: 12px;
+    pointer-events: none;
+  }
+
+  body.mobile .hints {
+    display: none;
+  }
+
+  /* ===== PANELS (All interactive panels) ===== */
+  .panel {
+    position: fixed;
+    background: linear-gradient(rgba(40,30,20,.95), rgba(30,20,15,.95));
+    border: 3px solid rgba(180,150,100,.5);
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0,0,0,.5);
+    pointer-events: auto; /* CRITICAL: Enable clicks on panels */
+    z-index: 1000;
+  }
+
+  .p-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 2px solid rgba(180,150,100,.3);
+    color: #ffd700;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .p-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    opacity: .7;
+    pointer-events: auto; /* Ensure button is clickable */
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .p-header button:hover {
+    opacity: 1;
+    color: #ff4444;
+    transform: scale(1.2);
+  }
+
+  .p-body {
+    padding: 15px;
+  }
+
+  /* ===== DIALOGUE PANEL ===== */
+  .dialogue {
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    max-width: 90%;
+  }
+
+  .dlg-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 2px solid rgba(180,150,100,.3);
+    color: #ffd700;
+    font-weight: bold;
+  }
+
+  .dlg-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    pointer-events: auto;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+  }
+
+  .dlg-header button:hover {
+    color: #ff4444;
+  }
+
+  .dlg-body {
+    padding: 20px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .scripture {
+    color: rgba(255,215,0,.7);
+    font-size: 14px;
+    display: block;
+    margin-top: 15px;
+  }
+
+  .dlg-btn {
+    display: block;
+    width: calc(100% - 30px);
+    margin: 0 15px 15px;
+    padding: 12px;
+    background: linear-gradient(#8b7355, #6b5545);
+    border: 2px solid rgba(255,215,0,.3);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .dlg-btn:hover {
+    background: linear-gradient(#9b8365, #7b6555);
+  }
+
+  /* ===== INVENTORY PANEL ===== */
+  .inventory {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    max-width: 90%;
+  }
+
+  .sect-title {
+    color: rgba(255,255,255,.7);
+    font-size: 12px;
+    margin: 10px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .inv-grid {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .inv-slot {
+    aspect-ratio: 1;
+    background: rgba(0,0,0,.4);
+    border: 2px solid rgba(180,150,100,.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: all .2s;
+    pointer-events: auto;
+  }
+
+  .inv-slot:hover {
+    border-color: rgba(255,215,0,.5);
+    background: rgba(0,0,0,.6);
+  }
+
+  .inv-slot.has {
+    border-color: rgba(180,150,100,.5);
+  }
+
+  .item-icon {
+    font-size: 24px;
+  }
+
+  .item-amt {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,.8);
+  }
+
+  /* ===== QUEST PANEL ===== */
+  .quests {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    max-width: 90%;
+    max-height: 70vh;
+  }
+
+  .quest-body {
+    display: flex;
+    gap: 15px;
+  }
+
+  .q-list {
+    width: 40%;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .quest-item {
+    padding: 10px;
+    background: rgba(0,0,0,.3);
+    border: 2px solid transparent;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    color: #fff;
+    pointer-events: auto;
+  }
+
+  .quest-item:hover {
+    background: rgba(0,0,0,.5);
+  }
+
+  .quest-item.sel {
+    border-color: rgba(255,215,0,.5);
+    background: rgba(255,215,0,.1);
+  }
+
+  .quest-item b {
+    color: #ffd700;
+  }
+
+  .quest-item small {
+    color: rgba(255,255,255,.5);
+  }
+
+  .q-details {
+    flex: 1;
+    padding: 10px;
+    background: rgba(0,0,0,.2);
+    border-radius: 6px;
+    color: #fff;
+  }
+
+  .q-details h3 {
+    color: #ffd700;
+    margin: 0 0 10px;
+  }
+
+  .obj {
+    padding: 5px 0;
+    color: rgba(255,255,255,.8);
+  }
+
+  .obj.done {
+    color: #6f6;
+    text-decoration: line-through;
+  }
+
+  /* ===== CRAFTING PANEL ===== */
+  .crafting {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 550px;
+    max-width: 90%;
+  }
+
+  .craft-body {
+    display: flex;
+    gap: 15px;
+  }
+
+  .r-list {
+    width: 40%;
+    max-height: 350px;
+    overflow-y: auto;
+  }
+
+  .recipe-item {
+    padding: 10px;
+    background: rgba(0,0,0,.3);
+    border: 2px solid transparent;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    opacity: .6;
+    color: #fff;
+    pointer-events: auto;
+  }
+
+  .recipe-item.can {
+    opacity: 1;
+    border-color: rgba(100,200,100,.3);
+  }
+
+  .recipe-item:hover {
+    background: rgba(0,0,0,.5);
+  }
+
+  .recipe-item.sel {
+    border-color: rgba(255,215,0,.5);
+    background: rgba(255,215,0,.1);
+  }
+
+  .recipe-item b {
+    color: #fff;
+  }
+
+  .r-details {
+    flex: 1;
+    padding: 10px;
+    background: rgba(0,0,0,.2);
+    border-radius: 6px;
+    color: #fff;
+  }
+
+  .r-details h3 {
+    color: #ffd700;
+    margin: 0 0 15px;
+  }
+
+  .ing {
+    padding: 4px 0;
+  }
+
+  .ing.ok {
+    color: #6f6;
+  }
+
+  .ing.no {
+    color: #f66;
+  }
+
+  .r-details button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: linear-gradient(#5a9f5a, #4a8f4a);
+    border: 2px solid rgba(100,200,100,.5);
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .r-details button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .empty {
+    color: rgba(255,255,255,.4);
+    text-align: center;
+    padding: 30px;
+    font-style: italic;
+  }
+
+  /* ===== SHOP PANEL ===== */
+  .shop {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    max-width: 90%;
+    max-height: 80vh;
+  }
+
+  .shop-coins-display {
+    padding: 10px 15px;
+    background: rgba(255,215,0,.1);
+    border-bottom: 2px solid rgba(180,150,100,.3);
+    color: #ffd700;
+    font-weight: bold;
+  }
+
+  .shop-list {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .shop-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(0,0,0,.3);
+    border: 2px solid rgba(180,150,100,.2);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    opacity: .6;
+  }
+
+  .shop-item.can-buy {
+    opacity: 1;
+    border-color: rgba(100,200,100,.3);
+  }
+
+  .shop-item-icon {
+    font-size: 32px;
+  }
+
+  .shop-item-info {
+    flex: 1;
+  }
+
+  .shop-item-name {
+    color: #fff;
+    font-weight: bold;
+  }
+
+  .shop-item-desc {
+    color: rgba(255,255,255,.6);
+    font-size: 12px;
+  }
+
+  .shop-item-price {
+    color: #ffd700;
+    font-weight: bold;
+  }
+
+  .shop-item-stock {
+    color: rgba(255,255,255,.5);
+    font-size: 11px;
+  }
+
+  .shop-buy-btn {
+    padding: 8px 16px;
+    background: linear-gradient(#5a9f5a, #4a8f4a);
+    border: 2px solid rgba(100,200,100,.5);
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .shop-buy-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    background: linear-gradient(#555, #444);
+  }
+
+  .shop-buy-btn:hover:not(:disabled) {
+    background: linear-gradient(#6aaf6a, #5a9f5a);
+  }
+
+  /* ===== NOTIFICATIONS ===== */
+  .notif-container {
+    position: fixed;
+    top: 80px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 2000;
+  }
+
+  .notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(40,30,20,.95);
+    border: 2px solid rgba(180,150,100,.5);
+    border-radius: 8px;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all .3s;
+  }
+
+  .notification.visible {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .notif-icon {
+    font-size: 24px;
+  }
+
+  .notif-text {
+    color: #fff;
+  }
+
+  .notif-text b {
+    color: #ffd700;
+  }
+
+  /* ===== MOBILE CONTROLS ===== */
+  .mobile-controls {
+    display: none;
+  }
+
+  body.mobile .mobile-controls {
+    display: flex;
+    gap: 14px;
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+  }
+
+  .mob-btn {
+    background: rgba(0,0,0,.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    pointer-events: auto;
+  }
+
+  .mob-btn img {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* ===== NPC & PORTAL LABELS ===== */
+  .npc-label {
+    text-align: center;
+    padding: 8px 15px;
+    background: rgba(0,0,0,.7);
+    border-radius: 8px;
+    border: 2px solid rgba(180,150,100,.5);
+  }
+
+  .npc-label .npc-name {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .npc-label .npc-role {
+    color: rgba(255,255,255,.6);
+    font-size: 11px;
+    text-transform: capitalize;
+  }
+
+  .portal-lbl {
+    text-align: center;
+  }
+
+  .portal-lbl .portal-name {
+    padding: 6px 12px;
+    background: rgba(100,150,255,.8);
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 13px;
+  }
+
+  .portal-lbl .arrow {
+    color: rgba(100,150,255,.8);
+    font-size: 20px;
+    animation: bounce 1s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  /* ===== SCROLLBARS ===== */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(0,0,0,.2);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(180,150,100,.5);
+    border-radius: 4px;
+  }
+</style>
+
+<!-- ============================================ -->
+<!-- UI ELEMENTS -->
+<!-- ============================================ -->
+
+<!-- HUD -->
+<div class="hud">
+  <div class="hud-left">
+    <div class="bar"><span>❤️</span><div class="bar-bg"><div id="health-bar" class="bar-fill health"></div></div></div>
+    <div class="bar"><span>🍖</span><div class="bar-bg"><div id="hunger-bar" class="bar-fill hunger"></div></div></div>
+    <div id="level-display" class="level">Lv. 1</div>
+  </div>
+  <div class="hud-right">
+    <div class="coins">🪙 <span id="coin-count">0</span></div>
+  </div>
+  <div class="hints">[I] Inventory [J] Quests [C] Craft [E] Interact</div>
+</div>
+
+<!-- Dialogue Panel (Hidden by default) -->
+<div id="dialogue-panel" class="panel dialogue hidden">
+  <div class="dlg-header">
+    <span id="dialogue-npc-name"></span>
+    <button class="close-btn">×</button>
+  </div>
+  <div class="dlg-body">
+    <p id="dialogue-text"></p>
+    <i id="dialogue-scripture" class="scripture"></i>
+  </div>
+  <button class="dlg-btn continue-btn">Continue</button>
+</div>
+
+<!-- Inventory Panel (Hidden by default) -->
+<div id="inventory-panel" class="panel inventory hidden">
+  <div class="p-header">
+    <span>Inventory</span>
+    <button class="close-btn">×</button>
+  </div>
+  <div class="p-body">
+    <div class="sect-title">Hotbar</div>
+    <div id="hotbar-grid" class="inv-grid hot"></div>
+    <div class="sect-title">Items</div>
+    <div id="main-grid" class="inv-grid"></div>
+  </div>
+</div>
+
+<!-- Quest Panel (Hidden by default) -->
+<div id="quest-panel" class="panel quests hidden">
+  <div class="p-header">
+    <span>Quest Log</span>
+    <button class="close-btn">×</button>
+  </div>
+  <div class="p-body quest-body">
+    <div id="quest-list" class="q-list"></div>
+    <div id="quest-details" class="q-details"><div class="empty">Select a quest</div></div>
+  </div>
+</div>
+
+<!-- Crafting Panel (Hidden by default) -->
+<div id="crafting-panel" class="panel crafting hidden">
+  <div class="p-header">
+    <span>Crafting</span>
+    <button class="close-btn">×</button>
+  </div>
+  <div class="p-body craft-body">
+    <div id="recipe-list" class="r-list"></div>
+    <div id="recipe-details" class="r-details"><div class="empty">Select a recipe</div></div>
+  </div>
+</div>
+
+<!-- Shop Panel (Hidden by default) -->
+<div id="shop-panel" class="panel shop hidden">
+  <div class="p-header">
+    <span id="shop-title">Shop</span>
+    <button class="close-btn">×</button>
+  </div>
+  <div class="shop-coins-display">Your Coins: 🪙 <span id="shop-coins">0</span></div>
+  <div class="p-body">
+    <div id="shop-items" class="shop-list"></div>
+  </div>
+</div>
+
+<!-- Notifications Container -->
+<div id="notification-container" class="notif-container"></div>
+
+<!-- Mobile Controls -->
+<div class="mobile-controls">
+  <a id="mobile-interact-button" class="mob-btn"><img src="{{CDN_ASSETS_URL}}/icons/target.png"/></a>
+  <a id="mobile-jump-button" class="mob-btn"><img src="{{CDN_ASSETS_URL}}/icons/jump.png"/></a>
+</div>
+
+<!-- ============================================ -->
+<!-- JAVASCRIPT -->
+<!-- ============================================ -->
+
+<script>
+  // ===== ITEM ICON MAPPING =====
+  const ITEM_ICONS = {
+    wheat: '🌾', flour: '🥣', bread: '🍞', fish_raw: '🐟', fish_grilled: '🐠',
+    water_jar: '🏺', wine_jar: '🍷', wood_plank: '🪵', stick: '🥢',
+    fishing_rod: '🎣', olive: '🫒', coin_denarius: '🪙', default: '📦'
+  };
+
+  // ===== UI STATE =====
+  const UI = {
+    health: 100, maxHealth: 100,
+    hunger: 100, maxHunger: 100,
+    coins: 0, xp: 0, level: 1,
+    inventory: { main: [], hotbar: [] },
+    activeQuests: [], selectedQuest: null,
+    recipes: [], selectedRecipe: null,
+    currentShop: null,
+
+    // Panel states
+    isInventoryOpen: false,
+    isQuestLogOpen: false,
+    isCraftingOpen: false,
+    isDialogueOpen: false,
+    isShopOpen: false,
+
+    // ===== STATS UPDATE =====
+    updateStats(stats) {
+      if (stats.health !== undefined) this.updateBar('health-bar', stats.health, stats.maxHealth || this.maxHealth);
+      if (stats.hunger !== undefined) this.updateBar('hunger-bar', stats.hunger, stats.maxHunger || this.maxHunger);
+      if (stats.coins !== undefined) document.getElementById('coin-count').textContent = stats.coins;
+      if (stats.level !== undefined) document.getElementById('level-display').textContent = 'Lv. ' + stats.level;
+      Object.assign(this, stats);
+    },
+
+    updateBar(id, current, max) {
+      const bar = document.getElementById(id);
+      if (bar) bar.style.width = Math.max(0, Math.min(100, (current / max) * 100)) + '%';
+    },
+
+    // ===== DIALOGUE =====
+    showDialogue(data) {
+      console.log('[UI] Opening dialogue');
+      document.getElementById('dialogue-npc-name').textContent = data.npcName;
+      document.getElementById('dialogue-text').textContent = data.text;
+      document.getElementById('dialogue-scripture').textContent = data.scriptureRef || '';
+      document.getElementById('dialogue-panel').classList.remove('hidden');
+      this.isDialogueOpen = true;
+      hytopia.lockPointer(false);
+      console.log('[UI] Pointer unlocked for dialogue');
+    },
+
+    hideDialogue() {
+      console.log('[UI] Closing dialogue');
+      document.getElementById('dialogue-panel').classList.add('hidden');
+      this.isDialogueOpen = false;
+      hytopia.sendData({ type: 'CLOSE_DIALOGUE' });
+      if (!this.anyPanelOpen()) {
+        hytopia.lockPointer(true);
+        console.log('[UI] Pointer locked');
+      }
+    },
+
+    // ===== INVENTORY =====
+    showInventory() {
+      console.log('[UI] Opening inventory');
+      document.getElementById('inventory-panel').classList.remove('hidden');
+      this.isInventoryOpen = true;
+      this.renderInventory();
+      hytopia.sendData({ type: 'REQUEST_INVENTORY' });
+      hytopia.lockPointer(false);
+      console.log('[UI] Pointer unlocked for inventory');
+    },
+
+    hideInventory() {
+      console.log('[UI] Closing inventory');
+      document.getElementById('inventory-panel').classList.add('hidden');
+      this.isInventoryOpen = false;
+      if (!this.anyPanelOpen()) {
+        hytopia.lockPointer(true);
+        console.log('[UI] Pointer locked');
+      }
+    },
+
+    toggleInventory() {
+      if (this.isInventoryOpen) {
+        this.hideInventory();
+      } else {
+        this.showInventory();
+      }
+    },
+
+    updateInventory(inv) {
+      this.inventory = inv;
+      if (this.isInventoryOpen) this.renderInventory();
+    },
+
+    renderInventory() {
+      ['hotbar', 'main'].forEach(section => {
+        const grid = document.getElementById(section + '-grid');
+        const max = section === 'hotbar' ? 8 : 32;
+        grid.innerHTML = '';
+        for (let i = 0; i < max; i++) {
+          const item = this.inventory[section] ? this.inventory[section][i] : null;
+          const slot = document.createElement('div');
+          slot.className = 'inv-slot' + (item ? ' has' : '');
+          if (item) {
+            slot.innerHTML = '<span class="item-icon">' + (ITEM_ICONS[item.itemId] || ITEM_ICONS.default) + '</span>' +
+              (item.amount > 1 ? '<span class="item-amt">' + item.amount + '</span>' : '');
+            slot.onclick = () => hytopia.sendData({ type: 'USE_ITEM', data: { itemId: item.itemId } });
+          }
+          grid.appendChild(slot);
+        }
+      });
+    },
+
+    // ===== QUESTS =====
+    showQuestLog() {
+      console.log('[UI] Opening quest log');
+      document.getElementById('quest-panel').classList.remove('hidden');
+      this.isQuestLogOpen = true;
+      this.renderQuestList();
+      hytopia.sendData({ type: 'REQUEST_QUESTS' });
+      hytopia.lockPointer(false);
+      console.log('[UI] Pointer unlocked for quests');
+    },
+
+    hideQuestLog() {
+      console.log('[UI] Closing quest log');
+      document.getElementById('quest-panel').classList.add('hidden');
+      this.isQuestLogOpen = false;
+      if (!this.anyPanelOpen()) {
+        hytopia.lockPointer(true);
+        console.log('[UI] Pointer locked');
+      }
+    },
+
+    toggleQuestLog() {
+      if (this.isQuestLogOpen) {
+        this.hideQuestLog();
+      } else {
+        this.showQuestLog();
+      }
+    },
+
+    updateQuests(quests) {
+      this.activeQuests = quests;
+      if (this.isQuestLogOpen) this.renderQuestList();
+    },
+
+    renderQuestList() {
+      const list = document.getElementById('quest-list');
+      list.innerHTML = this.activeQuests.length ? '' : '<div class="empty">No active quests</div>';
+      this.activeQuests.forEach(q => {
+        const el = document.createElement('div');
+        el.className = 'quest-item' + (this.selectedQuest?.id === q.id ? ' sel' : '');
+        el.innerHTML = '<b>' + q.title + '</b><br><small>' + q.regionId + '</small>';
+        el.onclick = () => { this.selectedQuest = q; this.renderQuestList(); this.renderQuestDetails(q); };
+        list.appendChild(el);
+      });
+    },
+
+    renderQuestDetails(q) {
+      const d = document.getElementById('quest-details');
+      if (!q) { d.innerHTML = '<div class="empty">Select a quest</div>'; return; }
+      let obj = '';
+      (q.objectives || []).forEach(o => obj += '<div class="obj ' + (o.completed ? 'done' : '') + '">' + (o.completed ? '✓' : '○') + ' ' + o.description + '</div>');
+      d.innerHTML = '<h3>' + q.title + '</h3><p>' + q.description + '</p>' + obj + '<i class="scripture">' + q.scriptureRef + '</i>';
+    },
+
+    // ===== CRAFTING =====
+    showCrafting() {
+      console.log('[UI] Opening crafting');
+      document.getElementById('crafting-panel').classList.remove('hidden');
+      this.isCraftingOpen = true;
+      hytopia.sendData({ type: 'REQUEST_RECIPES' });
+      hytopia.lockPointer(false);
+      console.log('[UI] Pointer unlocked for crafting');
+    },
+
+    hideCrafting() {
+      console.log('[UI] Closing crafting');
+      document.getElementById('crafting-panel').classList.add('hidden');
+      this.isCraftingOpen = false;
+      if (!this.anyPanelOpen()) {
+        hytopia.lockPointer(true);
+        console.log('[UI] Pointer locked');
+      }
+    },
+
+    toggleCrafting() {
+      if (this.isCraftingOpen) {
+        this.hideCrafting();
+      } else {
+        this.showCrafting();
+      }
+    },
+
+    updateRecipes(recipes) {
+      this.recipes = recipes;
+      if (this.isCraftingOpen) this.renderRecipeList();
+    },
+
+    renderRecipeList() {
+      const list = document.getElementById('recipe-list');
+      list.innerHTML = '';
+      this.recipes.forEach(r => {
+        const el = document.createElement('div');
+        el.className = 'recipe-item' + (r.canCraft ? ' can' : '') + (this.selectedRecipe?.id === r.id ? ' sel' : '');
+        el.innerHTML = '<b>' + r.name + '</b><br>' + (ITEM_ICONS[r.output.itemId] || ITEM_ICONS.default) + ' x' + r.output.amount;
+        el.onclick = () => { this.selectedRecipe = r; this.renderRecipeList(); this.renderRecipeDetails(r); };
+        list.appendChild(el);
+      });
+    },
+
+    renderRecipeDetails(r) {
+      const d = document.getElementById('recipe-details');
+      if (!r) { d.innerHTML = '<div class="empty">Select a recipe</div>'; return; }
+      let ing = '';
+      (r.ingredients || []).forEach(i => ing += '<div class="ing ' + (i.sufficient ? 'ok' : 'no') + '">' + (ITEM_ICONS[i.itemId] || ITEM_ICONS.default) + ' ' + i.name + ': ' + i.have + '/' + i.required + '</div>');
+      d.innerHTML = '<h3>' + r.name + '</h3>' + ing + '<p>Output: ' + (ITEM_ICONS[r.output.itemId] || ITEM_ICONS.default) + ' ' + r.output.name + ' x' + r.output.amount + '</p><p>Time: ' + r.craftTime + 's</p><button ' + (r.canCraft ? '' : 'disabled') + ' onclick="UI.craft(\'' + r.id + '\')">Craft</button>';
+    },
+
+    craft(id) {
+      hytopia.sendData({ type: 'CRAFT', data: { recipeId: id } });
+    },
+
+    // ===== SHOP =====
+    showShop(shop) {
+      console.log('[UI] Opening shop');
+      this.currentShop = shop;
+      this.isShopOpen = true;
+      this.renderShop();
+      document.getElementById('shop-panel').classList.remove('hidden');
+      hytopia.lockPointer(false);
+      console.log('[UI] Pointer unlocked for shop');
+    },
+
+    hideShop() {
+      console.log('[UI] Closing shop');
+      this.isShopOpen = false;
+      this.currentShop = null;
+      document.getElementById('shop-panel').classList.add('hidden');
+      if (!this.anyPanelOpen()) {
+        hytopia.lockPointer(true);
+        console.log('[UI] Pointer locked');
+      }
+    },
+
+    renderShop() {
+      const shop = this.currentShop;
+      if (!shop) return;
+
+      document.getElementById('shop-title').textContent = shop.displayName;
+      document.getElementById('shop-coins').textContent = shop.playerCoins;
+
+      const list = document.getElementById('shop-items');
+      list.innerHTML = '';
+
+      shop.items.forEach(item => {
+        const canBuy = shop.playerCoins >= item.price && item.remainingToday > 0;
+        const el = document.createElement('div');
+        el.className = 'shop-item' + (canBuy ? ' can-buy' : '');
+        el.innerHTML = `
+          <div class="shop-item-icon">${ITEM_ICONS[item.itemId] || ITEM_ICONS.default}</div>
+          <div class="shop-item-info">
+            <div class="shop-item-name">${item.name}</div>
+            <div class="shop-item-desc">${item.description}</div>
+          </div>
+          <div class="shop-item-price">🪙 ${item.price}</div>
+          <div class="shop-item-stock">${item.remainingToday}/${item.maxPerDay} today</div>
+          <button class="shop-buy-btn" ${canBuy ? '' : 'disabled'}>Buy</button>
+        `;
+        // Add click handler to button
+        el.querySelector('.shop-buy-btn').onclick = () => this.buyItem(shop.shopId, item.itemId);
+        list.appendChild(el);
+      });
+    },
+
+    buyItem(shopId, itemId) {
+      hytopia.sendData({ type: 'SHOP_BUY', data: { shopId, itemId, amount: 1 } });
+    },
+
+    // ===== NOTIFICATIONS =====
+    showNotification(data) {
+      const container = document.getElementById('notification-container');
+      const el = document.createElement('div');
+      el.className = 'notification ' + (data.type || 'info');
+      el.innerHTML = '<div class="notif-icon">' + this.getIcon(data.type) + '</div><div class="notif-text"><b>' + (data.title || '') + '</b><br>' + data.message + '</div>';
+      container.appendChild(el);
+      setTimeout(() => el.classList.add('visible'), 10);
+      setTimeout(() => { el.classList.remove('visible'); setTimeout(() => el.remove(), 300); }, data.duration || 3000);
+    },
+
+    getIcon(type) {
+      return { quest: '📜', item: '📦', achievement: '⭐', xp: '✨', error: '❌', success: '✅' }[type] || 'ℹ️';
+    },
+
+    handleCraftResult(r) {
+      this.showNotification(r.success ?
+        { type: 'item', title: 'Crafted!', message: r.outputAmount + 'x ' + r.recipe } :
+        { type: 'error', title: 'Failed', message: r.message });
+    },
+
+    handleRegionChange(data) {
+      this.showNotification({ type: 'info', title: 'Entering', message: data.regionName, duration: 2000 });
+    },
+
+    // ===== UTILITY =====
+    anyPanelOpen() {
+      return this.isInventoryOpen || this.isQuestLogOpen || this.isCraftingOpen || this.isShopOpen || this.isDialogueOpen;
+    },
+
+    closeAll() {
+      console.log('[UI] Closing all panels');
+      if (this.isDialogueOpen) this.hideDialogue();
+      if (this.isInventoryOpen) this.hideInventory();
+      if (this.isQuestLogOpen) this.hideQuestLog();
+      if (this.isCraftingOpen) this.hideCrafting();
+      if (this.isShopOpen) this.hideShop();
+      hytopia.lockPointer(true);
+      console.log('[UI] Pointer locked');
+    }
+  };
+
+  // ===== HYTOPIA DATA HANDLER =====
+  hytopia.onData(data => {
+    console.log('[UI] Received:', data.type);
+
+    switch (data.type) {
+      case 'STATS_UPDATE':
+      case 'UPDATE_STATS':
+        UI.updateStats(data.stats || data.data);
+        break;
+      case 'INVENTORY_UPDATE':
+      case 'UPDATE_INVENTORY':
+        UI.updateInventory(data.inventory || data.data || { main: [], hotbar: [] });
+        break;
+      case 'QUESTS_UPDATE':
+      case 'UPDATE_QUESTS':
+        UI.updateQuests(data.quests || data.data || []);
+        break;
+      case 'SHOW_DIALOGUE':
+        UI.showDialogue(data.data);
+        break;
+      case 'HIDE_DIALOGUE':
+        UI.hideDialogue();
+        break;
+      case 'SHOW_NOTIFICATION':
+      case 'NOTIFICATION':
+        UI.showNotification(data.data || { type: data.notificationType, message: data.message });
+        break;
+      case 'CRAFT_RESULT':
+        UI.handleCraftResult(data.data);
+        break;
+      case 'RECIPES_UPDATE':
+      case 'UPDATE_RECIPES':
+        UI.updateRecipes(data.recipes || data.data || []);
+        break;
+      case 'REGION_CHANGE':
+        UI.handleRegionChange(data);
+        break;
+      case 'SHOP_OPEN':
+        UI.showShop(data.shop);
+        break;
+      case 'SHOP_CLOSE':
+        UI.hideShop();
+        break;
+    }
+  });
+
+  // ===== EVENT LISTENERS =====
+
+  // Close buttons - use event delegation for all close buttons
+  document.addEventListener('click', (e) => {
+    // Handle close buttons
+    if (e.target.classList.contains('close-btn')) {
+      const panel = e.target.closest('.panel');
+      if (panel) {
+        if (panel.id === 'dialogue-panel') UI.hideDialogue();
+        else if (panel.id === 'inventory-panel') UI.hideInventory();
+        else if (panel.id === 'quest-panel') UI.hideQuestLog();
+        else if (panel.id === 'crafting-panel') UI.hideCrafting();
+        else if (panel.id === 'shop-panel') UI.hideShop();
+      }
+    }
+
+    // Handle continue button in dialogue
+    if (e.target.classList.contains('continue-btn')) {
+      UI.hideDialogue();
+    }
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+
+    // I key - Toggle inventory
+    if (e.key === 'i' || e.key === 'I') {
+      UI.toggleInventory();
+    }
+
+    // J key - Toggle quest log
+    if (e.key === 'j' || e.key === 'J') {
+      UI.toggleQuestLog();
+    }
+
+    // C key - Toggle crafting
+    if (e.key === 'c' || e.key === 'C') {
+      UI.toggleCrafting();
+    }
+
+    // E key - Interact
+    if (e.key === 'e' || e.key === 'E') {
+      hytopia.sendData({ type: 'INTERACT' });
+    }
+
+    // ESC key - Close all panels
+    if (e.key === 'Escape') {
+      UI.closeAll();
+    }
+  });
+
+  // Mobile controls
+  document.getElementById('mobile-interact-button')?.addEventListener('touchstart', e => {
+    e.preventDefault();
+    hytopia.pressInput('ml', true);
+    hytopia.sendData({ type: 'INTERACT' });
+  });
+  document.getElementById('mobile-interact-button')?.addEventListener('touchend', e => {
+    e.preventDefault();
+    hytopia.pressInput('ml', false);
+  });
+  document.getElementById('mobile-jump-button')?.addEventListener('touchstart', e => {
+    e.preventDefault();
+    hytopia.pressInput(' ', true);
+  });
+  document.getElementById('mobile-jump-button')?.addEventListener('touchend', e => {
+    e.preventDefault();
+    hytopia.pressInput(' ', false);
+  });
+
+  // ===== SCENE UI TEMPLATES =====
+  hytopia.registerSceneUITemplate('npc-name-label', (id, onState) => {
+    const el = document.createElement('div');
+    el.className = 'npc-label';
+    el.innerHTML = '<div class="npc-name"></div><div class="npc-role"></div>';
+    onState(s => {
+      el.querySelector('.npc-name').textContent = s.name;
+      el.querySelector('.npc-role').textContent = s.role;
+    });
+    return el;
+  });
+
+  hytopia.registerSceneUITemplate('portal-label', (id, onState) => {
+    const el = document.createElement('div');
+    el.className = 'portal-lbl';
+    el.innerHTML = '<div class="portal-name"></div><div class="arrow">v</div>';
+    onState(s => { el.querySelector('.portal-name').textContent = s.label; });
+    return el;
+  });
+
+  console.log('✝️ The Walk UI System Loaded');
+  console.log('✅ Using hytopia.onData() and hytopia.sendData()');
+  console.log('✅ Using hytopia.lockPointer() for pointer control');
+</script>

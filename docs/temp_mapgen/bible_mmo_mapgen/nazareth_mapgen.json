@@ -1,0 +1,74 @@
+{
+  "size": [
+    256,
+    256
+  ],
+  "terrain": {
+    "type": "hills_soft"
+  },
+  "districts": {
+    "center": {
+      "type": "village_core",
+      "bounds": [
+        [
+          80,
+          80
+        ],
+        [
+          140,
+          140
+        ]
+      ]
+    },
+    "fields": {
+      "type": "farmland",
+      "bounds": [
+        [
+          150,
+          80
+        ],
+        [
+          210,
+          140
+        ]
+      ]
+    },
+    "olive_grove": {
+      "type": "orchard",
+      "bounds": [
+        [
+          60,
+          40
+        ],
+        [
+          120,
+          80
+        ]
+      ]
+    }
+  },
+  "structures": {
+    "synagogue": {
+      "position": [
+        110,
+        110
+      ]
+    },
+    "mary_house": {
+      "position": [
+        95,
+        130
+      ]
+    }
+  },
+  "portals": [
+    {
+      "id": "return",
+      "position": [
+        128,
+        20
+      ],
+      "target": "MainHub"
+    }
+  ]
+}

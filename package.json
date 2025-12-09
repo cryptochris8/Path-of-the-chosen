@@ -1,0 +1,27 @@
+{
+  "name": "the-walk",
+  "version": "1.0.0",
+  "description": "The Walk - Journeys With Jesus - A Bible-based MMORPG",
+  "main": "index.ts",
+  "scripts": {
+    "dev": "npx hytopia dev",
+    "build": "npx hytopia build",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "generate:maps": "npx tsx generators/generateAllMaps.ts",
+    "generate:mainhub": "npx tsx generators/generateMainHub.ts",
+    "generate:nazareth": "npx tsx generators/generateNazareth.ts",
+    "generate:bethlehem": "npx tsx generators/generateBethlehem.ts",
+    "generate:cana": "npx tsx generators/generateCana.ts",
+    "generate:seaofgalilee": "npx tsx generators/generateSeaOfGalilee.ts"
+  },
+  "keywords": ["hytopia", "game", "bible", "mmo"],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "hytopia": "^0.14.20"
+  },
+  "optionalDependencies": {
+    "@hytopia.com/assets": "^0.4.5"
+  }
+}

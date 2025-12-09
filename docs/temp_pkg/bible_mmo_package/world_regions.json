@@ -1,0 +1,239 @@
+{
+  "regions": [
+    {
+      "id": "MainHub",
+      "name": "Holy Land Overworld",
+      "type": "hub",
+      "maxPlayers": 200,
+      "size": {
+        "width": 256,
+        "length": 256
+      },
+      "biomeHint": "overworld_plateau",
+      "blockPalette": {
+        "ground": "hytopia:grass",
+        "path": "hytopia:path_block",
+        "stone": "hytopia:stone",
+        "wood": "hytopia:oak_planks"
+      },
+      "spawnPoint": {
+        "x": 128,
+        "y": 64,
+        "z": 128
+      },
+      "portals": [
+        {
+          "id": "portal_nazareth",
+          "targetRegionId": "Nazareth",
+          "position": {
+            "x": 110,
+            "y": 64,
+            "z": 120
+          },
+          "label": "Nazareth"
+        },
+        {
+          "id": "portal_cana",
+          "targetRegionId": "Cana",
+          "position": {
+            "x": 140,
+            "y": 64,
+            "z": 120
+          },
+          "label": "Cana of Galilee"
+        },
+        {
+          "id": "portal_sea_of_galilee",
+          "targetRegionId": "SeaOfGalilee",
+          "position": {
+            "x": 120,
+            "y": 64,
+            "z": 140
+          },
+          "label": "Sea of Galilee"
+        }
+      ]
+    },
+    {
+      "id": "Nazareth",
+      "name": "Nazareth",
+      "type": "town",
+      "maxPlayers": 120,
+      "size": {
+        "width": 256,
+        "length": 256
+      },
+      "biomeHint": "rural_hills",
+      "blockPalette": {
+        "ground": "hytopia:sandstone",
+        "path": "hytopia:packed_dirt",
+        "house_wall": "hytopia:sandstone_bricks",
+        "house_roof": "hytopia:terracotta",
+        "field_farmland": "hytopia:farmland"
+      },
+      "spawnPoint": {
+        "x": 32,
+        "y": 64,
+        "z": 32
+      },
+      "pointsOfInterest": [
+        {
+          "id": "nazareth_synagogue",
+          "name": "Nazareth Synagogue",
+          "position": {
+            "x": 40,
+            "y": 64,
+            "z": 60
+          },
+          "type": "building"
+        },
+        {
+          "id": "mary_house",
+          "name": "Mary's House",
+          "position": {
+            "x": 30,
+            "y": 64,
+            "z": 50
+          },
+          "type": "building"
+        },
+        {
+          "id": "nazareth_fields",
+          "name": "Nazareth Fields",
+          "position": {
+            "x": 60,
+            "y": 64,
+            "z": 40
+          },
+          "type": "field"
+        }
+      ],
+      "returnPortal": {
+        "targetRegionId": "MainHub",
+        "position": {
+          "x": 32,
+          "y": 64,
+          "z": 20
+        },
+        "label": "Return to Overworld"
+      }
+    },
+    {
+      "id": "Cana",
+      "name": "Cana of Galilee",
+      "type": "village",
+      "maxPlayers": 120,
+      "size": {
+        "width": 256,
+        "length": 256
+      },
+      "biomeHint": "vineyard_hills",
+      "blockPalette": {
+        "ground": "hytopia:sand",
+        "path": "hytopia:cobblestone",
+        "house_wall": "hytopia:stone_bricks",
+        "house_roof": "hytopia:terracotta_red",
+        "vineyard": "hytopia:leaves_vine"
+      },
+      "spawnPoint": {
+        "x": 16,
+        "y": 64,
+        "z": 16
+      },
+      "pointsOfInterest": [
+        {
+          "id": "cana_feast_hall",
+          "name": "Wedding Feast Hall",
+          "position": {
+            "x": 15,
+            "y": 64,
+            "z": 20
+          },
+          "type": "building"
+        },
+        {
+          "id": "cana_well",
+          "name": "Village Well",
+          "position": {
+            "x": 20,
+            "y": 64,
+            "z": 10
+          },
+          "type": "well"
+        },
+        {
+          "id": "cana_vineyard",
+          "name": "Vineyard",
+          "position": {
+            "x": 40,
+            "y": 64,
+            "z": 40
+          },
+          "type": "field"
+        }
+      ],
+      "returnPortal": {
+        "targetRegionId": "MainHub",
+        "position": {
+          "x": 16,
+          "y": 64,
+          "z": 8
+        },
+        "label": "Return to Overworld"
+      }
+    },
+    {
+      "id": "SeaOfGalilee",
+      "name": "Sea of Galilee Shore",
+      "type": "coastal",
+      "maxPlayers": 120,
+      "size": {
+        "width": 256,
+        "length": 256
+      },
+      "biomeHint": "coastal_lake",
+      "blockPalette": {
+        "ground": "hytopia:sand",
+        "water": "hytopia:water",
+        "dock": "hytopia:oak_planks",
+        "boat": "hytopia:oak_log"
+      },
+      "spawnPoint": {
+        "x": 128,
+        "y": 64,
+        "z": 200
+      },
+      "pointsOfInterest": [
+        {
+          "id": "preaching_shore",
+          "name": "Preaching Shore",
+          "position": {
+            "x": 128,
+            "y": 64,
+            "z": 180
+          },
+          "type": "gathering"
+        },
+        {
+          "id": "fishing_docks",
+          "name": "Fishing Docks",
+          "position": {
+            "x": 140,
+            "y": 64,
+            "z": 210
+          },
+          "type": "dock"
+        }
+      ],
+      "returnPortal": {
+        "targetRegionId": "MainHub",
+        "position": {
+          "x": 128,
+          "y": 64,
+          "z": 220
+        },
+        "label": "Return to Overworld"
+      }
+    }
+  ]
+}

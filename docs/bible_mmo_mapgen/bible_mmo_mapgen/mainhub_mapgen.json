@@ -1,0 +1,58 @@
+{
+  "size": [
+    256,
+    256
+  ],
+  "terrain": {
+    "type": "plains"
+  },
+  "districts": {
+    "central_plaza": {
+      "type": "plaza",
+      "bounds": [
+        [
+          100,
+          100
+        ],
+        [
+          156,
+          156
+        ]
+      ]
+    }
+  },
+  "portals": [
+    {
+      "id": "nazareth",
+      "position": [
+        120,
+        140
+      ],
+      "target": "Nazareth"
+    },
+    {
+      "id": "cana",
+      "position": [
+        140,
+        140
+      ],
+      "target": "Cana"
+    },
+    {
+      "id": "sea",
+      "position": [
+        100,
+        140
+      ],
+      "target": "SeaOfGalilee"
+    },
+    {
+      "id": "bethlehem",
+      "position": [
+        80,
+        140
+      ],
+      "target": "Bethlehem"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "size": [
+    256,
+    256
+  ],
+  "terrain": {
+    "type": "coastline"
+  },
+  "districts": {
+    "shore": {
+      "type": "shoreline",
+      "bounds": [
+        [
+          0,
+          150
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "dock_area": {
+      "type": "dock",
+      "bounds": [
+        [
+          140,
+          180
+        ],
+        [
+          200,
+          240
+        ]
+      ]
+    }
+  },
+  "structures": {
+    "preaching_shore": {
+      "position": [
+        128,
+        200
+      ]
+    },
+    "docks": {
+      "position": [
+        170,
+        210
+      ]
+    }
+  },
+  "portals": [
+    {
+      "id": "return",
+      "position": [
+        128,
+        20
+      ],
+      "target": "MainHub"
+    }
+  ]
+}

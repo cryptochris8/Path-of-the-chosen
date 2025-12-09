@@ -1,0 +1,322 @@
+{
+  "hud": {
+    "elements": [
+      {
+        "type": "bar",
+        "id": "healthBar",
+        "position": {
+          "x": 0.03,
+          "y": 0.03
+        },
+        "size": {
+          "width": 0.22,
+          "height": 0.02
+        },
+        "foregroundColor": "#bb3333",
+        "backgroundColor": "#552222",
+        "valueBinding": "player.health",
+        "maxBinding": "player.maxHealth"
+      },
+      {
+        "type": "bar",
+        "id": "hungerBar",
+        "position": {
+          "x": 0.03,
+          "y": 0.07
+        },
+        "size": {
+          "width": 0.22,
+          "height": 0.02
+        },
+        "foregroundColor": "#e0c15a",
+        "backgroundColor": "#554422",
+        "valueBinding": "player.hunger",
+        "maxBinding": "player.maxHunger"
+      },
+      {
+        "type": "text",
+        "id": "coinCounter",
+        "position": {
+          "x": 0.9,
+          "y": 0.04
+        },
+        "textPrefix": "Denarii: ",
+        "textBinding": "player.coins",
+        "font": "14px serif",
+        "color": "#ffd700"
+      },
+      {
+        "type": "icon",
+        "id": "timeOfDayIcon",
+        "position": {
+          "x": 0.47,
+          "y": 0.02
+        },
+        "size": {
+          "width": 0.06,
+          "height": 0.06
+        },
+        "imageBinding": "world.timeOfDayIcon"
+      }
+    ]
+  },
+  "panels": {
+    "inventory": {
+      "visibleBinding": "ui.inventoryOpen",
+      "position": {
+        "x": 0.1,
+        "y": 0.18
+      },
+      "size": {
+        "width": 0.8,
+        "height": 0.64
+      },
+      "backgroundImage": "ui/parchment_bg.png",
+      "elements": [
+        {
+          "type": "grid",
+          "id": "inventoryGrid",
+          "position": {
+            "x": 0.05,
+            "y": 0.12
+          },
+          "columns": 8,
+          "rows": 4,
+          "slotSize": 48,
+          "itemBinding": "player.inventory.main"
+        },
+        {
+          "type": "grid",
+          "id": "hotbarGrid",
+          "position": {
+            "x": 0.05,
+            "y": 0.75
+          },
+          "columns": 8,
+          "rows": 1,
+          "slotSize": 48,
+          "itemBinding": "player.inventory.hotbar"
+        },
+        {
+          "type": "button",
+          "id": "openCraftingButton",
+          "position": {
+            "x": 0.7,
+            "y": 0.06
+          },
+          "size": {
+            "width": 0.22,
+            "height": 0.06
+          },
+          "text": "Crafting",
+          "onClick": "ui.openPanel('crafting')"
+        },
+        {
+          "type": "button",
+          "id": "openQuestLogButton",
+          "position": {
+            "x": 0.7,
+            "y": 0.14
+          },
+          "size": {
+            "width": 0.22,
+            "height": 0.06
+          },
+          "text": "Quests",
+          "onClick": "ui.openPanel('questLog')"
+        }
+      ]
+    },
+    "crafting": {
+      "visibleBinding": "ui.craftingOpen",
+      "position": {
+        "x": 0.18,
+        "y": 0.15
+      },
+      "size": {
+        "width": 0.64,
+        "height": 0.7
+      },
+      "backgroundImage": "ui/parchment_bg.png",
+      "elements": [
+        {
+          "type": "list",
+          "id": "recipeList",
+          "position": {
+            "x": 0.04,
+            "y": 0.1
+          },
+          "size": {
+            "width": 0.3,
+            "height": 0.8
+          },
+          "itemsBinding": "crafting.availableRecipes",
+          "itemTextBinding": "recipe.name",
+          "onSelect": "crafting.selectRecipe"
+        },
+        {
+          "type": "panel",
+          "id": "recipeDetails",
+          "position": {
+            "x": 0.38,
+            "y": 0.1
+          },
+          "size": {
+            "width": 0.58,
+            "height": 0.8
+          },
+          "elements": [
+            {
+              "type": "text",
+              "id": "recipeTitle",
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "font": "18px serif",
+              "textBinding": "crafting.selectedRecipe.name"
+            },
+            {
+              "type": "text",
+              "id": "ingredientsHeader",
+              "position": {
+                "x": 0.0,
+                "y": 0.1
+              },
+              "text": "Ingredients:"
+            },
+            {
+              "type": "list",
+              "id": "ingredientsList",
+              "position": {
+                "x": 0.02,
+                "y": 0.16
+              },
+              "size": {
+                "width": 0.5,
+                "height": 0.4
+              },
+              "itemsBinding": "crafting.selectedRecipe.ingredients",
+              "itemTextBinding": "item.amount + ' x ' + item.itemId"
+            },
+            {
+              "type": "button",
+              "id": "craftButton",
+              "position": {
+                "x": 0.0,
+                "y": 0.62
+              },
+              "size": {
+                "width": 0.32,
+                "height": 0.12
+              },
+              "text": "Craft",
+              "enabledBinding": "crafting.selectedRecipe.craftable",
+              "onClick": "crafting.craftSelected"
+            },
+            {
+              "type": "text",
+              "id": "craftStatus",
+              "position": {
+                "x": 0.0,
+                "y": 0.8
+              },
+              "font": "14px serif",
+              "color": "#009933",
+              "textBinding": "crafting.statusMessage"
+            }
+          ]
+        }
+      ]
+    },
+    "questLog": {
+      "visibleBinding": "ui.questLogOpen",
+      "position": {
+        "x": 0.15,
+        "y": 0.15
+      },
+      "size": {
+        "width": 0.7,
+        "height": 0.7
+      },
+      "backgroundImage": "ui/parchment_bg.png",
+      "elements": [
+        {
+          "type": "list",
+          "id": "questList",
+          "position": {
+            "x": 0.04,
+            "y": 0.08
+          },
+          "size": {
+            "width": 0.3,
+            "height": 0.8
+          },
+          "itemsBinding": "quests.active",
+          "itemTextBinding": "quest.title",
+          "onSelect": "quests.selectQuest"
+        },
+        {
+          "type": "panel",
+          "id": "questDetails",
+          "position": {
+            "x": 0.38,
+            "y": 0.08
+          },
+          "size": {
+            "width": 0.58,
+            "height": 0.8
+          },
+          "elements": [
+            {
+              "type": "text",
+              "id": "questTitle",
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "font": "18px serif",
+              "textBinding": "quests.selected.title"
+            },
+            {
+              "type": "text",
+              "id": "questDescription",
+              "position": {
+                "x": 0.0,
+                "y": 0.08
+              },
+              "font": "14px serif",
+              "textBinding": "quests.selected.description",
+              "wrap": true
+            },
+            {
+              "type": "list",
+              "id": "questObjectives",
+              "position": {
+                "x": 0.0,
+                "y": 0.32
+              },
+              "size": {
+                "width": 0.55,
+                "height": 0.45
+              },
+              "itemsBinding": "quests.selected.objectives",
+              "itemTextBinding": "objective.progressText"
+            },
+            {
+              "type": "text",
+              "id": "questScriptureRef",
+              "position": {
+                "x": 0.0,
+                "y": 0.8
+              },
+              "font": "12px serif",
+              "color": "#666666",
+              "textBinding": "quests.selected.scriptureRef"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

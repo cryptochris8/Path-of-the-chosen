@@ -1,0 +1,61 @@
+{
+  "size": [
+    256,
+    256
+  ],
+  "terrain": {
+    "type": "vineyard_hills"
+  },
+  "districts": {
+    "feast_hall_zone": {
+      "type": "event_hall",
+      "bounds": [
+        [
+          100,
+          90
+        ],
+        [
+          150,
+          130
+        ]
+      ]
+    },
+    "vineyards": {
+      "type": "vine_terraces",
+      "bounds": [
+        [
+          40,
+          40
+        ],
+        [
+          120,
+          80
+        ]
+      ]
+    }
+  },
+  "structures": {
+    "feast_hall": {
+      "position": [
+        125,
+        110
+      ]
+    },
+    "village_well": {
+      "position": [
+        120,
+        95
+      ]
+    }
+  },
+  "portals": [
+    {
+      "id": "return",
+      "position": [
+        20,
+        128
+      ],
+      "target": "MainHub"
+    }
+  ]
+}

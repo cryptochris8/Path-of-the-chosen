@@ -1,0 +1,80 @@
+{
+  "size": [
+    256,
+    256
+  ],
+  "terrain": {
+    "type": "mixed_hills"
+  },
+  "districts": {
+    "manger_zone": {
+      "type": "holy_site",
+      "bounds": [
+        [
+          110,
+          110
+        ],
+        [
+          140,
+          140
+        ]
+      ]
+    },
+    "residential": {
+      "type": "village",
+      "bounds": [
+        [
+          70,
+          90
+        ],
+        [
+          110,
+          130
+        ]
+      ]
+    },
+    "shepherd_fields": {
+      "type": "pasture",
+      "bounds": [
+        [
+          150,
+          70
+        ],
+        [
+          220,
+          130
+        ]
+      ]
+    }
+  },
+  "structures": {
+    "manger": {
+      "position": [
+        125,
+        125
+      ]
+    },
+    "inn": {
+      "position": [
+        115,
+        110
+      ]
+    },
+    "shepherd_watchtower": {
+      "position": [
+        180,
+        100
+      ]
+    }
+  },
+  "portals": [
+    {
+      "id": "return",
+      "position": [
+        128,
+        20
+      ],
+      "target": "MainHub"
+    }
+  ]
+}

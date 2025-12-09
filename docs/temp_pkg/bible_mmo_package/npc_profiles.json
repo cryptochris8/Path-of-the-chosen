@@ -1,0 +1,99 @@
+{
+  "npcs": [
+    {
+      "id": "jesus_of_nazareth",
+      "name": "Jesus of Nazareth",
+      "role": "teacher",
+      "regionId": "Nazareth",
+      "spawnPosition": {
+        "x": 42,
+        "y": 0,
+        "z": 60
+      },
+      "dialogueTopics": [
+        {
+          "id": "greeting_nazareth",
+          "condition": "quest_not_started('meet_jesus_nazareth')",
+          "text": "Peace be unto you. Walk in truth and light.",
+          "scriptureRef": "John 8:12 KJV"
+        },
+        {
+          "id": "after_cana_miracle",
+          "condition": "quest_completed('cana_wedding_3')",
+          "text": "This beginning of miracles sheweth forth My glory.",
+          "scriptureRef": "John 2:11 KJV"
+        }
+      ],
+      "questGiver": true
+    },
+    {
+      "id": "mary_of_nazareth",
+      "name": "Mary",
+      "role": "mother_of_jesus",
+      "regionId": "Nazareth",
+      "spawnPosition": {
+        "x": 30,
+        "y": 0,
+        "z": 50
+      },
+      "dialogueTopics": [
+        {
+          "id": "invite_to_meet_jesus",
+          "condition": "quest_not_started('meet_jesus_nazareth')",
+          "text": "My son is teaching in the synagogue. Go, hear Him.",
+          "scriptureRef": "Luke 4:16 KJV",
+          "offersQuestId": "meet_jesus_nazareth"
+        },
+        {
+          "id": "invite_to_cana",
+          "condition": "quest_completed('meet_jesus_nazareth') and quest_not_started('cana_wedding_1')",
+          "text": "There is a marriage in Cana of Galilee. Come and help.",
+          "scriptureRef": "John 2:1-2 KJV",
+          "offersQuestId": "cana_wedding_1"
+        }
+      ],
+      "questGiver": true
+    },
+    {
+      "id": "wedding_host_cana",
+      "name": "Governor of the Feast",
+      "role": "wedding_host",
+      "regionId": "Cana",
+      "spawnPosition": {
+        "x": 15,
+        "y": 0,
+        "z": 20
+      },
+      "dialogueTopics": [
+        {
+          "id": "needs_help",
+          "condition": "quest_not_started('cana_wedding_2') and quest_completed('cana_wedding_1')",
+          "text": "Friend, we have need of hands to serve and to draw water.",
+          "scriptureRef": "John 2:3 KJV",
+          "offersQuestId": "cana_wedding_2"
+        }
+      ],
+      "questGiver": true
+    },
+    {
+      "id": "villager_nazareth_farmer",
+      "name": "Nazareth Farmer",
+      "role": "farmer",
+      "regionId": "Nazareth",
+      "spawnPosition": {
+        "x": 60,
+        "y": 0,
+        "z": 40
+      },
+      "dialogueTopics": [
+        {
+          "id": "field_smalltalk",
+          "condition": "always",
+          "text": "The field is plenteous, yet the labourers are few.",
+          "scriptureRef": "Matthew 9:37 KJV"
+        }
+      ],
+      "questGiver": false
+    }
+  ]
+}
