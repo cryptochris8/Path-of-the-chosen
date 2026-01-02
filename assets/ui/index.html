@@ -1237,3 +1237,19 @@
   console.log('✅ Using hytopia.onData() and hytopia.sendData()');
   console.log('✅ Using hytopia.lockPointer() for pointer control');
 </script>
+
+<!-- Load SDK-compliant mobile controls -->
+<script>
+(function() {
+  fetch('{{CDN_ASSETS_URL}}/ui/mobile-controls.html')
+    .then(response => response.text())
+    .then(html => {
+      const container = document.createElement('div');
+      container.id = 'mobile-controls-container';
+      container.innerHTML = html;
+      document.body.appendChild(container);
+      console.log('[Mobile Controls] Loaded successfully');
+    })
+    .catch(err => console.error('[Mobile Controls] Failed to load:', err));
+})();
+</script>
